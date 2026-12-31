@@ -20,7 +20,7 @@ for i in $(seq 0 23); do
 done
 printf '480 960 30\np 1 0 part0\n' > "$WORK/desc.txt"
 rm -f "$OUT"
-(cd "$WORK" && zip -q -r "$OUT" desc.txt part0)
+(cd "$WORK" && zip -0 -q -r "$OUT" desc.txt part0)
 unzip -t "$OUT" >/dev/null
 rm -rf "$WORK"
 echo "Created and verified $OUT"
