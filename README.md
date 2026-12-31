@@ -10,7 +10,7 @@
 
 [![Build](https://github.com/zynoveros-web/RealUI/actions/workflows/build.yml/badge.svg)](https://github.com/zynoveros-web/RealUI/actions/workflows/build.yml)
 [![Latest Release](https://img.shields.io/github/v/release/zynoveros-web/RealUI?display_name=tag&style=flat-square&color=silver)](https://github.com/zynoveros-web/RealUI/releases)
-[![License](https://img.shields.io/badge/license-see%20repository-lightgrey?style=flat-square)](LICENSE)
+![Status](https://img.shields.io/badge/status-early%20development-silver?style=flat-square)
 [![KernelSU](https://img.shields.io/badge/root-KernelSU-black?style=flat-square)](https://kernelsu.org/)
 
 [**Get RealUI**](https://github.com/zynoveros-web/RealUI/releases) · [**Documentation**](#installation) · [**Report a bug**](https://github.com/zynoveros-web/RealUI/issues)
