@@ -64,4 +64,3 @@ jobs:
           gh release create "$TAG" dist/RealUI-*.zip \
             --title "RealUI $TAG" \
             --generate-notes \
-            --verify-tag=false
