@@ -14,11 +14,14 @@ jobs:
       - name: Validate shell scripts
         run: |
           set -e
-          find . -type f -name '*.sh' -print0 | while IFS= read -r -d '' file; do bash -n "$file"; done
+          find . -type f -name '*.sh' -print0 | while IFS= read -r -d '' file; do sh -n "$file"; done
+      - name: Run module checks
+        run: sh tests/check-module.sh
       - name: Validate module metadata
         run: |
           grep -q '^id=realui$' module.prop
-          grep -Eq '^versionCode=[0-9]+$' module.prop
+          grep -q '^version=0.2.0$' module.prop
+          grep -Eq '^versionCode=2$' module.prop
           test -f webroot/index.html
           test -f service.sh
           test -f customize.sh
@@ -26,7 +29,7 @@ jobs:
         run: |
           VERSION="$(sed -n 's/^version=//p' module.prop | head -n1)"
           mkdir -p dist
-          zip -r "dist/RealUI-v${VERSION}.zip" . -x '.git/*' '.github/*' 'dist/*' 'tests/*' '*.md'
+          zip -r "dist/RealUI-v${VERSION}.zip" . -x '.git/*' '.github/*' 'dist/*' 'tests/*' '*.md' 'assets/*'
       - uses: actions/upload-artifact@v4
         with:
           name: RealUI-module
