@@ -11,6 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install boot animation build dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick zip unzip
+      - name: Build Android boot animation
+        run: bash tools/build-bootanimation.sh
       - name: Validate shell scripts
         run: |
           set -e
@@ -20,16 +26,20 @@ jobs:
       - name: Validate module metadata
         run: |
           grep -q '^id=realui$' module.prop
-          grep -q '^version=0.2.0$' module.prop
-          grep -Eq '^versionCode=2$' module.prop
+          grep -q '^version=0.3.0$' module.prop
+          grep -q '^versionCode=3$' module.prop
+          test -s system/media/bootanimation.zip
+          unzip -t system/media/bootanimation.zip
           test -f webroot/index.html
           test -f service.sh
           test -f customize.sh
+      - name: Set Android script permissions
+        run: find . -type f -name '*.sh' -exec chmod 0755 {} +
       - name: Package module ZIP
         run: |
           VERSION="$(sed -n 's/^version=//p' module.prop | head -n1)"
           mkdir -p dist
-          zip -r "dist/RealUI-v${VERSION}.zip" . -x '.git/*' '.github/*' 'dist/*' 'tests/*' '*.md' 'assets/*'
+          zip -r "dist/RealUI-v${VERSION}.zip" . -x '.git/*' '.github/*' 'dist/*' 'tests/*' 'tools/*' '.bootanimation-build/*' '*.md' 'assets/*'
       - uses: actions/upload-artifact@v4
         with:
           name: RealUI-module
