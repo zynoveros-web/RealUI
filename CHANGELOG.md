@@ -1,6 +1,21 @@
 # Changelog
 
-All notable RealUI changes are documented here.
+## [0.3.0] — Boot Experience Update
+
+### Fixed
+- Added Android boot animation asset generation; earlier releases displayed a boot feature card without shipping an animation.
+- Removed the empty skip_mount marker so KernelSU can mount the module's systemless overlay.
+- Updated the WebUI to discover the installed module directory and call the documented synchronous KernelSU ksu.exec bridge.
+- Added working WebUI controls for RealUI configuration backup, restore and reset.
+
+### Added
+- CI-generated 480×960 monochrome RealUI boot animation at system/media/bootanimation.zip.
+- Build-time archive validation and executable permissions for module shell scripts.
+- Feature status now distinguishes the included boot animation from unfinished feature handlers.
+
+### Compatibility
+- Boot animation playback still requires testing on each Realme firmware; some vendors use a different boot animation path.
+- No performance, battery, network or visual modification handlers are claimed as implemented.
 
 ## [0.2.0] — Intelligence Update
 
@@ -10,15 +25,6 @@ All notable RealUI changes are documented here.
 - RealUI configuration recovery commands: backup, restore and reset.
 - Expanded boot and manual diagnostic reports.
 - Refreshed KernelSU WebUI Intelligence Center.
-
-### Safety
-- All system-modifying feature flags remain disabled by default.
-- Recovery is limited to RealUI's own configuration file.
-- Capability presence is not treated as proof that a system modification is safe.
-
-### Not included yet
-- No active boot animation, visual, performance, battery or network modification handlers.
-- No universal device compatibility claim.
 
 ## [0.1.0] — Foundation
 
@@ -30,8 +36,3 @@ All notable RealUI changes are documented here.
 - KernelSU WebUI foundation dashboard.
 - Conservative feature configuration.
 - GitHub Actions build and release workflows.
-
-### Safety
-- No universal overclocking or voltage modifications.
-- No thermal-protection changes.
-- No critical system-file replacement in the foundation release.
