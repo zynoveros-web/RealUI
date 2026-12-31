@@ -1,12 +1,16 @@
 #!/system/bin/sh
 ui_print " "
-ui_print "  RealUI by OverStudio"
-ui_print "  Redefine your Realme."
+ui_print "  REALUI 0.3.0"
+ui_print "  Your Realme. Your rules."
 ui_print " "
-if [ "$KSU" != "true" ]; then
-  ui_print "! KernelSU environment was not detected."
-  ui_print "! Please install with KernelSU Manager."
+if [ ! -f "$MODPATH/system/media/bootanimation.zip" ]; then
+  abort "! RealUI boot animation is missing from this package."
 fi
-ui_print "- Installing safe RealUI foundation..."
-ui_print "- No system partitions will be modified."
-ui_print "- Device-specific tweaks remain disabled until validated."
+if command -v set_perm >/dev/null 2>&1; then
+  set_perm "$MODPATH/system/media/bootanimation.zip" 0 0 0644
+fi
+ui_print "- Boot animation package found."
+ui_print "- Installed as a systemless overlay at /system/media/bootanimation.zip."
+ui_print "- Original system files are not overwritten."
+ui_print "- Remove RealUI in KernelSU Manager to revert the overlay."
+ui_print " "
