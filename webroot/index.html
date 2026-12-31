@@ -1,21 +1,33 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090b"><title>RealUI Intelligence Center</title><link rel="stylesheet" href="style.css"></head>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090b"><title>RealUI Intelligence Center</title>
+<link rel="stylesheet" href="style.css">
+</head>
 <body><main class="shell">
-<header class="top"><div class="mark">R</div><div><div class="eyebrow">OVERSTUDIO PRESENTS</div><h1>RealUI</h1></div><span class="version">0.2.0</span></header>
-<section class="hero"><div class="eyebrow">INTELLIGENCE UPDATE</div><h2>Your phone.<br><span>Understood.</span></h2><p>Device-aware diagnostics, safe feature states and configuration recovery.</p><div class="status"><i></i> Read-only intelligence active</div></section>
-<section class="card device"><div class="section-head"><h3>Device identity</h3><button id="refresh">Scan device</button></div><div id="deviceName" class="device-name">Waiting for KernelSU…</div><div id="deviceMeta" class="muted">Device details have not been read yet.</div><pre id="report" class="report">Run a scan from KernelSU Manager to inspect this device.</pre></section>
-<section class="card"><div class="section-head"><h3>Capability check</h3><span class="muted">Read-only</span></div><div id="capabilities" class="capabilities"><div class="cap-row"><span>KernelSU bridge</span><b class="unknown">Not checked</b></div><div class="cap-row"><span>CPU interfaces</span><b class="unknown">Not checked</b></div><div class="cap-row"><span>Power interfaces</span><b class="unknown">Not checked</b></div><div class="cap-row"><span>Network interfaces</span><b class="unknown">Not checked</b></div></div><p class="hint">Interface detection does not mean that changing a setting is safe or supported.</p></section>
-<section><div class="section-head"><h3>Feature engine</h3><span class="muted">0.2 foundation</span></div><div class="tiles">
-<article class="tile"><b>01</b><h4>Boot</h4><p>Startup identity and animation</p><span class="tag planned">Not implemented</span></article>
-<article class="tile"><b>02</b><h4>Visuals</h4><p>Appearance and interface options</p><span class="tag planned">Not implemented</span></article>
-<article class="tile"><b>03</b><h4>Boost</h4><p>Hardware-aware performance profiles</p><span class="tag safe">Disabled · safe</span></article>
-<article class="tile"><b>04</b><h4>Battery</h4><p>Power diagnostics and profiles</p><span class="tag planned">Not implemented</span></article>
-<article class="tile"><b>05</b><h4>Network</h4><p>Connectivity diagnostics</p><span class="tag planned">Not implemented</span></article>
-<article class="tile"><b>06</b><h4>Security</h4><p>Environment diagnostics</p><span class="tag safe">Diagnostics only</span></article>
-<article class="tile"><b>07</b><h4>System</h4><p>Supported system utilities</p><span class="tag planned">Not implemented</span></article>
+<header class="top"><div class="mark">R</div><div><div class="eyebrow">OVERSTUDIO PRESENTS</div><h1>RealUI</h1></div><span class="version">0.3.0</span></header>
+<section class="hero"><div class="eyebrow">BOOT EXPERIENCE UPDATE</div><h2>Your phone.<br><span>Reimagined.</span></h2><p>Systemless boot identity, device diagnostics and configuration recovery.</p><div class="status"><i></i> Reversible boot overlay included</div></section>
+<section class="card device"><div class="section-head"><h3>Device identity</h3><button id="refresh">Scan device</button></div><div id="deviceName" class="device-name">Waiting for KernelSU…</div><div id="deviceMeta" class="muted">Device details have not been read yet.</div><pre id="report" class="report">Run a scan from KernelSU Manager.</pre></section>
+<section class="card"><div class="section-head"><h3>Capability check</h3><span class="muted">Read-only</span></div>
+<div id="capabilities" class="capabilities">
+<div class="cap-row"><span>KernelSU bridge</span><b class="unknown">Not checked</b></div>
+<div class="cap-row"><span>CPU interfaces</span><b class="unknown">Not checked</b></div>
+<div class="cap-row"><span>Power interfaces</span><b class="unknown">Not checked</b></div>
+<div class="cap-row"><span>Network interfaces</span><b class="unknown">Not checked</b></div>
+</div><p class="hint">Interface detection does not mean that changing a setting is safe or supported.</p></section>
+<section><div class="section-head"><h3>Feature status</h3><span class="muted">0.3.0</span></div><div class="tiles">
+<article class="tile"><b>01</b><h4>Boot</h4><p>RealUI monochrome startup animation, installed systemlessly.</p><span class="tag safe">Included</span></article>
+<article class="tile"><b>02</b><h4>Visuals</h4><p>Interface customization.</p><span class="tag planned">Not implemented</span></article>
+<article class="tile"><b>03</b><h4>Boost</h4><p>Hardware-aware performance tools.</p><span class="tag planned">Not implemented</span></article>
+<article class="tile"><b>04</b><h4>Battery</h4><p>Power diagnostics and profiles.</p><span class="tag planned">Not implemented</span></article>
+<article class="tile"><b>05</b><h4>Network</h4><p>Connectivity tools.</p><span class="tag planned">Not implemented</span></article>
+<article class="tile"><b>06</b><h4>Security</h4><p>Environment diagnostics.</p><span class="tag safe">Diagnostics only</span></article>
+<article class="tile"><b>07</b><h4>System</h4><p>Supported system utilities.</p><span class="tag planned">Not implemented</span></article>
 </div></section>
-<section class="card recovery"><div class="section-head"><h3>Recovery center</h3><span class="tag safe">Config only</span></div><p>RealUI 0.2 can back up, restore or reset its own feature configuration. It does not claim to restore Android system files.</p><pre class="commands">sh /data/adb/modules/realui/core/recovery.sh backup
-sh /data/adb/modules/realui/core/recovery.sh restore
-sh /data/adb/modules/realui/core/recovery.sh reset</pre><p class="hint">Run one command at a time from a root shell. Reset saves a backup before restoring safe defaults.</p></section>
-<footer>REALUI • BY OVERSTUDIO • DEVICE-AWARE BY DESIGN</footer></main><script src="app.js"></script></body></html>
+<section class="card recovery"><div class="section-head"><h3>Recovery center</h3><span class="tag safe">RealUI config only</span></div>
+<p>Back up, restore or reset RealUI's own feature configuration. These controls do not restore Android system files.</p>
+<div class="recovery-actions"><button data-recovery="backup">Backup config</button><button data-recovery="restore">Restore config</button><button data-recovery="reset">Reset config</button></div>
+<p id="actionStatus" class="hint" aria-live="polite">Ready.</p></section>
+<footer>REALUI • BY OVERSTUDIO • BUILT FOR CONTROL</footer>
+</main><script src="app.js"></script></body></html>
