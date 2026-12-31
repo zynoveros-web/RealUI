@@ -1,0 +1,6 @@
+id=realui
+name=RealUI
+version=0.1.0
+versionCode=1
+author=OverStudio
+description=Realme-focused systemless customization framework with device detection, diagnostics and KernelSU WebUI.
