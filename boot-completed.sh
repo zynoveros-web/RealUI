@@ -2,9 +2,9 @@
 MODDIR=${0%/*}
 mkdir -p "$MODDIR/logs"
 {
-  "$MODDIR/core/device-detect.sh"
+  sh "$MODDIR/core/device-detect.sh"
   echo
-  "$MODDIR/core/capabilities.sh"
+  sh "$MODDIR/core/capabilities.sh"
   echo
-  "$MODDIR/core/feature-engine.sh"
+  sh "$MODDIR/core/feature-engine.sh"
 } > "$MODDIR/logs/boot-report.txt" 2>&1
