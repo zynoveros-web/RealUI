@@ -12,4 +12,11 @@ test -f "$ROOT/webroot/index.html"
 test -f "$ROOT/config/defaults.conf"
 grep -q '^REALUI_BOOT_ENABLED=true$' "$ROOT/config/defaults.conf"
 test -f "$ROOT/tools/build-bootanimation.sh"
+if [ -f "$ROOT/system/media/bootanimation.zip" ]; then
+  unzip -t "$ROOT/system/media/bootanimation.zip" >/dev/null
+  if zipinfo -v "$ROOT/system/media/bootanimation.zip" | grep -q 'compression method: deflated'; then
+    echo "Boot animation PNG entries must be stored without ZIP compression." >&2
+    exit 1
+  fi
+fi
 echo "RealUI 0.3.0 source checks passed."
