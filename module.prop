@@ -1,6 +1,6 @@
 id=realui
 name=RealUI
-version=0.2.0
-versionCode=2
+version=0.3.0
+versionCode=3
 author=OverStudio
-description=Device-aware Realme customization foundation with capability diagnostics, safe feature states and configuration recovery.
+description=Systemless Realme customization framework with a bundled RealUI boot animation, device diagnostics and configuration recovery.
