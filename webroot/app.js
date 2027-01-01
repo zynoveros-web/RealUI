@@ -79,7 +79,7 @@
       const lines = raw.split(String.fromCharCode(10));
       const model = lines.find(x => x.startsWith("Model:")) || "";
       const android = lines.find(x => x.startsWith("Android release:")) || "";
-      name.textContent = model.replace(/^Model:\\s*/, "") || "Android device";
+      name.textContent = model.replace(/^Model:\s*/, "") || "Android device";
       meta.textContent = (android || "Android version unavailable") + " · RealUI 1.1.0";
       report.textContent = raw || "No diagnostic output returned.";
       setCap("KernelSU bridge", raw.includes("KERNELSU=detected") ? "Detected" : "Not detected");
