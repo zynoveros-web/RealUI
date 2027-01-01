@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Release tag (example: v0.3.0)'
+        description: 'Release tag (example: v1.1.0)'
         required: true
-        default: 'v0.3.0'
+        default: 'v1.1.0'
         type: string
 permissions:
   contents: write
@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           test -f module.prop
           grep -q '^id=realui$' module.prop
-          grep -q '^version=0.3.0$' module.prop
+          grep -q '^version=1.1.0$' module.prop
           test -s system/media/bootanimation.zip
           unzip -t system/media/bootanimation.zip
           test -f customize.sh
