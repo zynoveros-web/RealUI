@@ -9,7 +9,7 @@ case "${1:-}" in
   backup)
     mkdir -p "$BACKUP_DIR" || exit 1
     cp "$CONFIG" "$BACKUP" || exit 1
-    echo "Saved RealUI configuration backup: $BACKUP"
+    echo "Saved RealUI configuration backup."
     ;;
   restore)
     [ -f "$BACKUP" ] || { echo "ERROR: no configuration backup exists"; exit 1; }
@@ -20,8 +20,8 @@ case "${1:-}" in
     mkdir -p "$BACKUP_DIR" || exit 1
     cp "$CONFIG" "$BACKUP" || exit 1
     cat > "$CONFIG" <<'EOF'
-# Safe defaults. Modifying features remain disabled until implemented and validated.
-REALUI_BOOT_ENABLED=false
+# Safe defaults. The bundled boot overlay remains enabled.
+REALUI_BOOT_ENABLED=true
 REALUI_VISUALS_ENABLED=false
 REALUI_BOOST_ENABLED=false
 REALUI_BATTERY_ENABLED=false
