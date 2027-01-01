@@ -2,7 +2,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const name = $("deviceName"), meta = $("deviceMeta"), report = $("report");
-  const caps = $("capabilities"), actionStatus = $("actionStatus");
+  const caps = $("capabilities"), actionStatus = $("actionStatus");\n  const monitor = $("monitor");
   let moduleDir = "/data/adb/modules/realui";
 
   function escShell(value) {
@@ -46,20 +46,55 @@
       const model = lines.find(x => x.startsWith("Model:")) || "";
       const android = lines.find(x => x.startsWith("Android release:")) || "";
       name.textContent = model.replace(/^Model:\s*/, "") || "Android device";
-      meta.textContent = (android || "Android version unavailable") + " · RealUI 0.3.0";
+      meta.textContent = (android || "Android version unavailable") + " · RealUI 1.1.0";
       report.textContent = raw || "No diagnostic output returned.";
       setCap("KernelSU bridge", raw.includes("KERNELSU=detected") ? "Detected" : "Not detected");
       setCap("CPU interfaces", raw.includes("CPU_SYSFS=present") ? "Present" : "Not detected");
       setCap("Power interfaces", raw.includes("POWER_SUPPLY_SYSFS=present") ? "Present" : "Not detected");
       setCap("Network interfaces", raw.includes("NETWORK_SYSFS=present") ? "Present" : "Not detected");
-      if (actionStatus) actionStatus.textContent = "Diagnostics updated.";
+      if (actionStatus) actionStatus.textContent = "Diagnostics updated.";\n      refreshMonitor();
     } catch (error) {
       name.textContent = "Scan failed";
       meta.textContent = "KernelSU command error";
       report.textContent = String(error);
     }
   }
-  function recovery(action) {
+
+  function refreshMonitor() {
+    if (!bridgeReady() || !monitor) return;
+    try {
+      discoverModuleDir();
+      const raw = run("sh " + escShell(moduleDir + "/core/live-monitor.sh"));
+      const values = {};
+      raw.split(/\r?\n/).forEach(line => {
+        const i = line.indexOf("=");
+        if (i > 0) values[line.slice(0, i)] = line.slice(i + 1);
+      });
+      const rows = [
+        ["Battery", values.BATTERY_PERCENT === "unavailable" ? "Unavailable" : values.BATTERY_PERCENT + "%"],
+        ["Battery status", values.BATTERY_STATUS || "Unavailable"],
+        ["CPU frequency", values.CPU_FREQ_KHZ === "unavailable" ? "Unavailable" : values.CPU_FREQ_KHZ + " kHz"],
+        ["Memory", values.MEMORY || "Unavailable"],
+        ["Uptime", values.UPTIME || "Unavailable"],
+        ["Thermal zones", values.THERMAL_ZONES || "Unavailable"]
+      ];
+      monitor.replaceChildren();
+      rows.forEach(([label, value]) => {
+        const row = document.createElement("div");
+        const name = document.createElement("span");
+        const result = document.createElement("b");
+        row.className = "cap-row";
+        result.className = "unknown";
+        name.textContent = label;
+        result.textContent = value;
+        row.append(name, result);
+        monitor.append(row);
+      });
+    } catch (error) {
+      monitor.textContent = "Monitor unavailable: " + String(error);
+    }
+  }
+\n  function recovery(action) {
     try {
       discoverModuleDir();
       const output = run("sh " + escShell(moduleDir + "/core/recovery.sh") + " " + action);
@@ -69,9 +104,9 @@
       actionStatus.textContent = "Recovery failed: " + String(error);
     }
   }
-  $("refresh").addEventListener("click", refresh);
+  $("refresh").addEventListener("click", refresh);\n  $("monitorRefresh").addEventListener("click", refreshMonitor);
   document.querySelectorAll("[data-recovery]").forEach(button => {
     button.addEventListener("click", () => recovery(button.dataset.recovery));
   });
-  refresh();
+  refresh();\n  refreshMonitor();
 })();
