@@ -14,6 +14,21 @@ grep -q '^REALUI_BOOT_ENABLED=true$' "$ROOT/config/defaults.conf"
 test -f "$ROOT/tools/build-bootanimation.sh"
 if [ -f "$ROOT/system/media/bootanimation.zip" ]; then
   unzip -t "$ROOT/system/media/bootanimation.zip" >/dev/null
+  expected=0
+  while IFS= read -r entry; do
+    case "$entry" in
+      desc.txt) continue ;;
+      part0/*.png)
+        wanted="part0/$(printf '%05d' "$expected").png"
+        [ "$entry" = "$wanted" ] || { echo "Unexpected boot frame order: $entry (expected $wanted)" >&2; exit 1; }
+        expected=$((expected + 1))
+        ;;
+      *) echo "Unexpected boot animation entry: $entry" >&2; exit 1 ;;
+    esac
+  done <<EOF
+$(zipinfo -1 "$ROOT/system/media/bootanimation.zip")
+EOF
+  [ "$expected" -eq 24 ] || { echo "Expected 24 boot frames, found $expected" >&2; exit 1; }
   if zipinfo -v "$ROOT/system/media/bootanimation.zip" | grep -q 'compression method: deflated'; then
     echo "Boot animation PNG entries must be stored without ZIP compression." >&2
     exit 1
