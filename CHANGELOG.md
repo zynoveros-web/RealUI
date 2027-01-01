@@ -1,41 +1,17 @@
 # Changelog
 
-## [0.3.0] — Boot Experience Update
+## 1.1.0 — Reliability and diagnostics
+- Added read-only live monitoring for battery, CPU frequency, memory, uptime and thermal-zone availability.
+- Added read-only security/environment indicators.
+- Extended boot-completed and manual diagnostic reports.
+- Added boot animation path inventory to capability diagnostics.
+- Fixed configuration reset so the bundled boot overlay remains enabled by default.
+- Updated KernelSU WebUI and CI/release metadata for 1.1.0.
+- Kept unfinished tuning and customization features disabled; no unsafe performance or thermal changes are made.
+- Physical Realme C55 boot playback remains unverified and must be tested on-device.
 
-### Follow-up correction
-- Boot animation packaging now writes PNG frames to the ZIP in numeric filename order. Automated checks validate archive entry order and frame count.
-
-### Fixed
-- Added Android boot animation asset generation; earlier releases displayed a boot feature card without shipping an animation.
-- Removed the empty skip_mount marker so KernelSU can mount the module's systemless overlay.
-- Updated the WebUI to discover the installed module directory and call the documented synchronous KernelSU ksu.exec bridge.
-- Added working WebUI controls for RealUI configuration backup, restore and reset.
-
-### Added
-- CI-generated 480×960 monochrome RealUI boot animation at system/media/bootanimation.zip.
-- Build-time archive validation and executable permissions for module shell scripts.
-- Feature status now distinguishes the included boot animation from unfinished feature handlers.
-
-### Compatibility
-- Boot animation playback still requires testing on each Realme firmware; some vendors use a different boot animation path.
-- No performance, battery, network or visual modification handlers are claimed as implemented.
-
-## [0.2.0] — Intelligence Update
-
-### Added
-- Read-only device capability report for identity, kernel and common system interface presence.
-- Conservative feature engine that reports configured states without invoking unfinished handlers.
-- RealUI configuration recovery commands: backup, restore and reset.
-- Expanded boot and manual diagnostic reports.
-- Refreshed KernelSU WebUI Intelligence Center.
-
-## [0.1.0] — Foundation
-
-### Added
-- Initial KernelSU module structure and metadata.
-- Device and Android build-property detection.
-- Basic Realme family identification.
-- Diagnostic logging and manual report action.
-- KernelSU WebUI foundation dashboard.
-- Conservative feature configuration.
-- GitHub Actions build and release workflows.
+## 0.3.0 — Boot foundation
+- Added generated monochrome Android boot animation.
+- Added systemless boot overlay packaging and archive checks.
+- Added device diagnostics and configuration recovery.
+- Corrected boot frame archive ordering in the build pipeline.
