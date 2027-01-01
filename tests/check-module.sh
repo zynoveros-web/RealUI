@@ -26,5 +26,5 @@ while IFS= read -r entry; do
 done <<EOF
 $(zipinfo -1 "$ROOT/system/media/bootanimation.zip")
 EOF
-[ "$expected" -eq 24 ] || { echo "Expected 24 boot frames, found $expected" >&2; exit 1; }
+[ "$expected" -eq 24 ] || { echo "Expected 24 boot frames, found $expected" >&2; exit 1; }\nunzip -p "$ROOT/system/media/bootanimation.zip" desc.txt | grep -qx "480 960 30"
 unzip -p "$ROOT/system/media/bootanimation.zip" desc.txt | grep -q "^480 960 30$"\necho "RealUI 1.1.0 source checks passed."
