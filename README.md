@@ -33,6 +33,20 @@ This release corrects the previous foundation's biggest gap: boot animation supp
 ### Important compatibility note
 Android vendors may load boot animations from different locations or apply vendor-specific behavior. RealUI targets /system/media/bootanimation.zip; a successful build does not prove that a specific Realme firmware uses that path. If the phone continues showing its stock animation, collect the RealUI diagnostic report and device build fingerprint before changing any other boot path.
 
+## Roadmap
+
+| Version | Goal |
+|---|---|
+| 0.3.0 | Boot foundation |
+| 0.4.0 | Device Intelligence |
+| 0.5.0 | Live Monitor |
+| 0.6.0 | Visual customization |
+| 0.7.0 | Gaming tools |
+| 1.0.0 | Stable release |
+| 1.1.0 | Reliability update: bug fixes, compatibility and verified working features |
+
+The 1.1.0 reliability milestone will only be marked complete after real-device testing. A successful CI build alone is not proof of boot-animation compatibility.
+
 ## Feature status
 
 | Feature | Status |
