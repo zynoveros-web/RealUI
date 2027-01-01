@@ -2,6 +2,9 @@
 
 ## [0.3.0] — Boot Experience Update
 
+### Follow-up correction
+- Boot animation packaging now writes PNG frames to the ZIP in numeric filename order. Automated checks validate archive entry order and frame count.
+
 ### Fixed
 - Added Android boot animation asset generation; earlier releases displayed a boot feature card without shipping an animation.
 - Removed the empty skip_mount marker so KernelSU can mount the module's systemless overlay.
