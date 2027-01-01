@@ -21,7 +21,7 @@ jobs:
         run: |
           set -e
           find . -type f -name '*.sh' -print0 | while IFS= read -r -d '' file; do sh -n "$file"; done
-      - name: Run module checks
+      - name: Validate WebUI JavaScript\n        run: node --check webroot/app.js\n      - name: Run module checks
         run: sh tests/check-module.sh
       - name: Validate module metadata
         run: |
